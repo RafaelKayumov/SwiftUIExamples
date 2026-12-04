@@ -1,0 +1,84 @@
+[
+  {
+    "id": "01-view-trees",
+    "title": "View Trees",
+    "systemImage": "square.3.layers.3d",
+    "summary": "How views form a tree, and why identity drives state.",
+    "examples": [
+      { "id": "1.1", "title": "Editable profile row", "subtitle": "Stable identity — no cursor jumps" },
+      { "id": "1.2", "title": "Settings row with @ViewBuilder", "subtitle": "TupleView slots and the Group modifier trap" },
+      { "id": "1.3", "title": "Presence avatar", "subtitle": "Correct .task lifecycle and identity" }
+    ]
+  },
+  {
+    "id": "02-state-binding",
+    "title": "State",
+    "systemImage": "arrow.triangle.branch",
+    "summary": "State, observation, and bindings.",
+    "examples": [
+      { "id": "2.1", "title": "Wizard keeping drafts", "subtitle": "@State is per-node, not per-struct" },
+      { "id": "2.2", "title": "Chat thread granularity", "subtitle": "@Observable — status bar must not re-render" },
+      { "id": "2.3", "title": "Shared session", "subtitle": "@Observable + Environment vs ObservableObject" },
+      { "id": "2.4", "title": "Brightness control", "subtitle": "Derived and clamped bindings, @Bindable" },
+      { "id": "2.5", "title": "Discover search", "subtitle": "Typing must not re-render the results grid" }
+    ]
+  },
+  {
+    "id": "03-layout",
+    "title": "Layout",
+    "systemImage": "square.grid.3x3",
+    "summary": "Flexible frames, containers, and alignment.",
+    "examples": [
+      { "id": "3.1", "title": "Quote card", "subtitle": "Modifier order: padding → background → clip → overlay" },
+      { "id": "3.2", "title": "Square star rating", "subtitle": "Custom Shape.sizeThatFits" },
+      { "id": "3.3", "title": "Step label", "subtitle": "Text wrapping / truncation / minimumScaleFactor" },
+      { "id": "3.4", "title": "Right-aligned chevron", "subtitle": "Spacer truncation trap vs flexible frame" },
+      { "id": "3.5", "title": "Accent bar card", "subtitle": "HStack width distribution and layoutPriority" },
+      { "id": "3.6", "title": "Unread badge", "subtitle": "overlay vs ZStack, fixedSize badge" },
+      { "id": "3.7", "title": "Dashboard header", "subtitle": "ViewThatFits and ScrollView proposals" },
+      { "id": "3.8", "title": "Media gallery grid", "subtitle": "LazyVGrid two-pass column bug" },
+      { "id": "3.9", "title": "Status dots & baseline icons", "subtitle": "Custom AlignmentID, firstTextBaseline" }
+    ]
+  },
+  {
+    "id": "04-environment",
+    "title": "Environment",
+    "systemImage": "square.stack.3d.up",
+    "summary": "Environment values, styles, and injection.",
+    "examples": [
+      { "id": "4.1", "title": "Density-aware form", "subtitle": "Custom EnvironmentKey, read in body only" },
+      { "id": "4.2", "title": "Chip style library", "subtitle": "Component style protocol + environment transport" },
+      { "id": "4.3", "title": "Toast service", "subtitle": "@Environment(Type.self) vs @EnvironmentObject" },
+      { "id": "4.4", "title": "Narrow environment reads", "subtitle": "Derived key paths and re-render granularity" }
+    ]
+  },
+  {
+    "id": "05-animations",
+    "title": "Animations",
+    "systemImage": "sparkles",
+    "summary": "Implicit vs explicit animation, transitions.",
+    "examples": [
+      { "id": "5.1", "title": "New-message badge", "subtitle": "Animate on business event, not on every state change" },
+      { "id": "5.2", "title": "Shake (Animatable)", "subtitle": "Custom animatableData, iOS 15+" },
+      { "id": "5.3", "title": "Chained animations", "subtitle": "TransactionKey and completion handlers" },
+      { "id": "5.4", "title": "Asymmetric toast", "subtitle": "Transitions: insertion vs removal, zIndex, id" },
+      { "id": "5.5", "title": "Pixelate transition", "subtitle": "iOS 17 Transition protocol" },
+      { "id": "5.6", "title": "Shake three ways", "subtitle": "Animatable vs phaseAnimator vs keyframeAnimator" }
+    ]
+  },
+  {
+    "id": "06-advanced-layout",
+    "title": "Advanced Layout",
+    "systemImage": "point.3.connected.trianglepath.dotted",
+    "summary": "Custom layout, preferences, and matched geometry.",
+    "examples": [
+      { "id": "6.1", "title": "Fluid tag cloud", "subtitle": "Layout protocol" },
+      { "id": "6.2", "title": "Sticky section headers", "subtitle": "PreferenceKey and coordinate spaces" },
+      { "id": "6.3", "title": "Flow layout (iOS 15)", "subtitle": "ZStack + preferences, no Layout protocol" },
+      { "id": "6.4", "title": "Onboarding highlight", "subtitle": "Anchors and coordinate spaces" },
+      { "id": "6.5", "title": "Hero transition", "subtitle": "matchedGeometryEffect grid → detail" },
+      { "id": "6.6", "title": "Flying heart", "subtitle": "matchedGeometryEffect by swapping IDs" },
+      { "id": "6.7", "title": "Heterogeneous container", "subtitle": "Variadic views and Layout protocol" }
+    ]
+  }
+]

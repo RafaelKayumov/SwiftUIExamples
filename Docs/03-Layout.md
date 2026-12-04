@@ -1,0 +1,29 @@
+# Module 03 — Layout
+
+Module on layout and alignment.
+
+**What this module drills.** The layout mental model: parent proposes, child determines, child
+reports, parent places. Leaf views, layout-affecting modifiers, container views, and alignment.
+
+## Tasks
+
+| # | Task | What it drills | Status |
+|---|------|----------------|--------|
+| 3.1 | Quote card | Modifier order: padding → background → clip → overlay | ⬜ |
+| 3.2 | Square star rating | Custom `Shape.sizeThatFits` | ⬜ |
+| 3.3 | Step label | `Text` wrap / truncate / shrink | ⬜ |
+| 3.4 | Right-aligned chevron | `Spacer` truncation trap vs flexible frame | ⬜ |
+| 3.5 | Accent bar card | `HStack` width distribution, `layoutPriority` | ⬜ |
+| 3.6 | Unread badge | `overlay`/`background` vs `ZStack`, `fixedSize` | ⬜ |
+| 3.7 | Dashboard header | `ViewThatFits` and `ScrollView` proposals | ⬜ |
+| 3.8 | Media gallery grid | `LazyVGrid` two-pass column bug | ⬜ |
+| 3.9 | Status dots & baseline icons | Custom `AlignmentID`, `firstTextBaseline` | ⬜ |
+
+## Key ideas
+
+- Modifier order is tree order; `strokeBorder` vs `stroke` matters at the edges.
+- `Spacer` has a minimum length and steals width from siblings; `.frame(maxWidth: .infinity,
+  alignment:)` is the predictable replacement.
+- `overlay`/`background` do not influence layout; `ZStack`'s size is the union of its subviews.
+- `LazyVGrid` runs the column algorithm twice (layout + render pass) — a fixed `.frame(width:)`
+  around it can make it look off-center.
