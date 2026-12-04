@@ -20,3 +20,12 @@ xcuserdata/
 
 # iOS conventions (local only, not committed)
 docs/conventions/
+
+# AI agent bootstrap (local only, not committed)
+.ai/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+QWEN.md
+.cursorrules
+.windsurfrules
