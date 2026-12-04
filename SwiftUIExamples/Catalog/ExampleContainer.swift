@@ -40,22 +40,25 @@ struct ExampleContainer<Solution: View, AntiPattern: View>: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(
-                alignment: .leading,
-                spacing: 20
-            ) {
-                collapsedCard
-                    .matchedTransitionSource(
-                        id: "description",
-                        in: descriptionNamespace
-                    )
+        ZStack {
+            Color(.systemGroupedBackground).ignoresSafeArea()
 
-                demoCard
+            ScrollView {
+                VStack(
+                    alignment: .leading,
+                    spacing: 20
+                ) {
+                    collapsedCard
+                        .matchedTransitionSource(
+                            id: "description",
+                            in: descriptionNamespace
+                        )
+
+                    demoCard
+                }
+                .padding(20)
             }
-            .padding(20)
         }
-        .background(Color(.systemGroupedBackground))
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $isDescriptionExpanded) {
