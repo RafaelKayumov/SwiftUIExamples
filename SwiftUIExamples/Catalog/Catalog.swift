@@ -58,6 +58,7 @@ struct ExampleDetailView: View {
         switch example.id {
         case "1.1": Task1_1Demo()
         case "1.2": Task1_2Demo()
+        case "1.3": Task1_3Demo()
         default: PlaceholderExampleView(id: example.id)
         }
     }

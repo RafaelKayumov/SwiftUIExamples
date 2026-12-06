@@ -12,7 +12,7 @@ modifier behavior.
 |---|------|----------------|--------|
 | 1.1 | Editable profile row | Stable identity: ternary modifiers vs `if/else` branches | ✅ scaffold |
 | 1.2 | Settings row with `@ViewBuilder` | `TupleView`, slots, the `Group` modifier trap | ✅ scaffold |
-| 1.3 | Presence avatar | Node lifetime, `.task` lifecycle, `.id()` limits | ⬜ |
+| 1.3 | Presence avatar | Node lifetime, `.task` lifecycle, `.id()` limits | ✅ scaffold |
 
 ## Key ideas
 
