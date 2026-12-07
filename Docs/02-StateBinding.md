@@ -10,7 +10,7 @@ and update granularity is decided by *which body reads which property*.
 
 | # | Task | What it drills | Status |
 |---|------|----------------|--------|
-| 2.1 | Wizard keeping drafts | `@State` initial value applies only on node creation | ⬜ |
+| 2.1 | Wizard keeping drafts | `@State` initial value applies only on node creation | ✅ scaffold |
 | 2.2 | Chat thread granularity | `@Observable` fine-grained updates for free | ⬜ |
 | 2.3 | Shared session | `@Observable` + `Environment` vs `ObservableObject` + `@EnvironmentObject` | ⬜ |
 | 2.4 | Brightness control | `Binding(get:set:)`, `@Bindable`, derived/clamped bindings | ⬜ |
