@@ -18,7 +18,7 @@
     "examples": [
       { "id": "2.1", "title": "Wizard keeping drafts", "subtitle": "@State is per-node, not per-struct" },
       { "id": "2.2", "title": "Chat thread granularity", "subtitle": "@Observable — status bar must not re-render" },
-      { "id": "2.3", "title": "Shared session", "subtitle": "@Observable + Environment vs ObservableObject" },
+      { "id": "2.3", "title": "Shared session", "subtitle": "@Observable vs ObservableObject — coarse updates" },
       { "id": "2.4", "title": "Brightness control", "subtitle": "Derived and clamped bindings, @Bindable" },
       { "id": "2.5", "title": "Discover search", "subtitle": "Typing must not re-render the results grid" }
     ]
