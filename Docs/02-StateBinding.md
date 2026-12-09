@@ -13,7 +13,7 @@ and update granularity is decided by *which body reads which property*.
 | 2.1 | Wizard keeping drafts | `@State` initial value applies only on node creation | ✅ scaffold |
 | 2.2 | Chat thread granularity | `@Observable` fine-grained updates for free | ✅ scaffold |
 | 2.3 | Shared session | `@Observable` plain property vs `ObservableObject`'s coarse `@Published` | ✅ scaffold |
-| 2.4 | Brightness control | `Binding(get:set:)`, `@Bindable`, derived/clamped bindings | ⬜ |
+| 2.4 | Brightness control | `Binding(get:set:)` for `Int` ⇄ `Double` / `String`, clamping, buffer on commit | ✅ scaffold |
 | 2.5 | Discover search | Keep typing local; commit on debounce/submit | ⬜ |
 
 ## Key ideas

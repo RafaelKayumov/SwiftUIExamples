@@ -58,6 +58,10 @@ struct ExampleContainer<Solution: View, AntiPattern: View>: View {
                 }
                 .padding(20)
             }
+            // The keyboard must leave when the page scrolls; this modifier
+            // configures the scrollable container, so it lives here and covers
+            // every example with a text input.
+            .scrollDismissesKeyboard(.immediately)
         }
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
