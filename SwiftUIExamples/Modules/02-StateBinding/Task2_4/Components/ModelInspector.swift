@@ -7,13 +7,14 @@ import SwiftUI
 /// an unclamped write lands — no Xcode console needed.
 struct ModelInspector: View {
     let model: DisplaySettings
+    var compact = false
 
     private var isInRange: Bool {
         DisplaySettings.validRange.contains(model.brightnessPercent)
     }
 
     var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: compact ? 5 : 8) {
             Text("stored \(model.brightnessPercent)")
                 .monospacedDigit()
 
@@ -25,6 +26,8 @@ struct ModelInspector: View {
             )
             .foregroundStyle(isInRange ? Color.green : Color.red)
         }
-        .font(.caption.weight(.medium))
+        .font(compact ? .caption2.weight(.medium) : .caption.weight(.medium))
+        .lineLimit(1)
+        .minimumScaleFactor(0.75)
     }
 }

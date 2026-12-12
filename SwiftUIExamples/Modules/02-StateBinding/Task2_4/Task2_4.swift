@@ -10,14 +10,25 @@ import SwiftUI
 //
 // Shape:
 //   Task2_4Demo           owns `DisplaySettings` (`@State` — this demo has no
-//                         settings tab to own it), reads no value itself
+//                         settings tab to own it), reads no value itself, and
+//                         passes `contentPadding: 0` so the scene reaches the
+//                         card edges instead of sitting in a card inside a card
 //   └─ BrightnessControl  `let model: DisplaySettings` — injected, never
 //      │                  `@State`, so its lifetime stays with the root
-//      ├─ PercentField    `Int` ⇄ `String`: `@State` buffer + `@FocusState`,
-//      │                  parsed and clamped on submit / focus loss. The buffer
-//      │                  lives in this leaf, so typing re-renders only it.
-//      ├─ Slider          `Int` ⇄ `Double`: `Binding(get:set:)` over `0…1`
-//      └─ Reset button    writes `50` through `setClamped(_:)`
+//      ├─ PercentField    dock row 1, trailing: `Int` ⇄ `String` with a
+//      │                  `@State` buffer parsed and clamped on submit / focus
+//      │                  loss, so keystrokes re-render that leaf only
+//      ├─ Slider          dock row 2: `Int` ⇄ `Double`, `Binding(get:set:)`
+//      ├─ ModelInspector  compact metadata right of the title: `stored N · in range`
+//      ├─ SkyPreview      fills the card: sun sets, stars appear
+//      ├─ GlassSurface    one glass dock under all of it; Liquid Glass on
+//      │                  iOS 26+, thin material on 18–25
+//      └─ Reset button    a round icon button writing `50` via `setClamped(_:)`
+//
+// The container can float its Solution / Anti-pattern switcher over the content
+// (`variantPicker: .overlay`): a glass bar pinned to the top edge, square bottom
+// corners, content running underneath — the native segmented style paints an
+// opaque track, so the overlay uses custom glass buttons instead.
 //
 // Anti-pattern branch — `BrokenBrightnessControl`: the same layout with
 // `set: { model.brightnessPercent = Int($0) }` (the `× 100` is gone) and a
@@ -26,7 +37,8 @@ import SwiftUI
 //
 // Verify in Xcode:
 // 1. Drag the slider: the underlying `Int` moves in whole steps 0…100, the
-//    field follows live, and neither control leaves the range.
+//    field follows live, the sun crosses the sky and stars fade in — neither
+//    control leaves the range.
 // 2. Type "150", then dismiss the keyboard ("Hide keyboard", or scroll the
 //    page): clamps to `100`, the slider jumps right. `-20` (hardware
 //    keyboard only — `.numberPad` has no minus) clamps to `0`.
@@ -56,10 +68,12 @@ struct Task2_4Demo: View {
                     + "a `Slider` over `0…1`, a numeric text field editing the "
                     + "same value as an integer percentage `0…100`, and a "
                     + "**Reset to default** button that writes `50` back. The "
-                    + "model stores brightness as an `Int` on a `0…100` scale "
-                    + "because a legacy service persists it — yet the UI must "
-                    + "never show an out-of-range value, even when the model is "
-                    + "corrupted.",
+                    + "whole card is a night-landscape scene — the sun sets and "
+                    + "the stars come out as the value drops — with the controls "
+                    + "floating over it on glass. The model stores brightness as "
+                    + "an `Int` on a `0…100` scale because a legacy service "
+                    + "persists it — yet the UI must never show an out-of-range "
+                    + "value, even when the model is corrupted.",
                 principle: "A `Binding` is nothing more than a **getter/setter "
                     + "pair**. Any computed property with both a getter and a "
                     + "setter can be bound to, and `Binding(get:set:)` is the "
@@ -87,7 +101,16 @@ struct Task2_4Demo: View {
                     + "through `setClamped`. The text field is its own leaf, "
                     + "`PercentField`, with a `@State` buffer parsed and clamped "
                     + "on submit or focus loss and resynced from the model — so "
-                    + "keystrokes re-render that leaf only.",
+                    + "keystrokes re-render that leaf only. `SkyPreview` fills the "
+                    + "whole demo card behind the controls (the container takes "
+                    + "`contentPadding: 0` for it) and turns the same clamped "
+                    + "value into a scene: the sun sets, the sky cross-fades "
+                    + "through dusk into night, stars and moon fade in. The "
+                    + "Solution / Anti-pattern switcher floats over the scene as "
+                    + "glass (`variantPicker: .overlay`), and the controls share "
+                    + "one compact `GlassSurface` dock — Liquid Glass on iOS 26, "
+                    + "a thin material on 18–25 — under a forced dark scheme, so "
+                    + "white text stays readable on a noon sky and at midnight.",
                 useCase: "Settings screens and inspector panels where the "
                     + "persisted value, the control's type and the user's "
                     + "editing style all disagree — a `0…100` JSON payload "
@@ -106,7 +129,9 @@ struct Task2_4Demo: View {
                     + "console — `ModelInspector` reads the **stored** `Int` and "
                     + "turns the badge red the moment it leaves `0…100`, while "
                     + "the controls still look reasonable."
-            )
+            ),
+            contentPadding: 0,
+            variantPicker: .overlay
         ) {
             BrightnessControl(model: settings)
         } antiPattern: {
