@@ -16,25 +16,40 @@ struct ExampleContainer<Solution: View, AntiPattern: View>: View {
         case antiPattern
     }
 
+    /// Where the Solution / Anti-pattern switcher lives: in the card's flow
+    /// above the content, or floating over it as a glass overlay — the content
+    /// then runs underneath, like a screen under a translucent nav bar.
+    enum VariantPickerPlacement: Equatable {
+        case inline
+        case overlay
+    }
+
     private let title: String
     private let description: ExampleDescription
     private let hasAntiPattern: Bool
     private let solution: Solution
     private let antiPattern: AntiPattern
+    private let contentPadding: CGFloat
+    private let pickerPlacement: VariantPickerPlacement
 
     @State private var branch: Branch = .solution
     @State private var isDescriptionExpanded = false
     @Namespace private var descriptionNamespace
+    @Namespace private var pickerNamespace
 
     init(
         title: String,
         description: ExampleDescription,
+        contentPadding: CGFloat = 16,
+        variantPicker: VariantPickerPlacement = .inline,
         @ViewBuilder solution: () -> Solution,
         @ViewBuilder antiPattern: () -> AntiPattern
     ) {
         self.title = title
         self.description = description
         self.hasAntiPattern = true
+        self.contentPadding = contentPadding
+        self.pickerPlacement = variantPicker
         self.solution = solution()
         self.antiPattern = antiPattern()
     }
@@ -126,27 +141,26 @@ struct ExampleContainer<Solution: View, AntiPattern: View>: View {
     // MARK: - Demo zone
 
     private var demoCard: some View {
-        VStack(spacing: 0) {
-            if hasAntiPattern {
-                Picker(
-                    "Variant",
-                    selection: $branch
-                ) {
-                    Text("Solution").tag(Branch.solution)
-                    Text("Anti-pattern").tag(Branch.antiPattern)
-                }
-                .pickerStyle(.segmented)
-                .padding(12)
+        ZStack(alignment: .top) {
+            VStack(spacing: 0) {
+                if hasAntiPattern, pickerPlacement == .inline {
+                    variantPicker
+                        .padding(12)
 
-                Divider()
+                    Divider()
+                }
+
+                content
+                    .frame(
+                        maxWidth: .infinity,
+                        alignment: .leading
+                    )
+                    .padding(contentPadding)
             }
 
-            content
-                .frame(
-                    maxWidth: .infinity,
-                    alignment: .leading
-                )
-                .padding(16)
+            if hasAntiPattern, pickerPlacement == .overlay {
+                overlayVariantPicker
+            }
         }
         .background(cardBackground)
         .overlay(cardBorder)
@@ -161,6 +175,67 @@ struct ExampleContainer<Solution: View, AntiPattern: View>: View {
             radius: 10,
             y: 3
         )
+    }
+
+    /// A glass bar for the overlay placement: the native segmented control
+    /// paints an opaque track, and the whole point here is the scene showing
+    /// through the panel. Square bottom corners so it reads as a bar pinned to
+    /// the top edge, not as a floating card.
+    private var overlayVariantPicker: some View {
+        HStack(spacing: 2) {
+            segment(.solution, "Solution")
+            segment(.antiPattern, "Anti-pattern")
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .frame(maxWidth: .infinity)
+        .modifier(
+            GlassSurface(
+                cornerRadius: 20,
+                bottomCornersSquare: true
+            )
+        )
+        .colorScheme(.dark)
+    }
+
+    private func segment(_ value: Branch, _ title: String) -> some View {
+        Button {
+            withAnimation(.snappy(duration: 0.25)) {
+                branch = value
+            }
+        } label: {
+            Text(title)
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(
+                    branch == value
+                        ? Color.black
+                        : Color.white.opacity(0.85)
+                )
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 7)
+                .background {
+                    if branch == value {
+                        Capsule()
+                            .fill(.white)
+                            .matchedGeometryEffect(
+                                id: "variantPill",
+                                in: pickerNamespace
+                            )
+                    }
+                }
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var variantPicker: some View {
+        Picker(
+            "Variant",
+            selection: $branch
+        ) {
+            Text("Solution").tag(Branch.solution)
+            Text("Anti-pattern").tag(Branch.antiPattern)
+        }
+        .pickerStyle(.segmented)
     }
 
     @ViewBuilder
@@ -259,11 +334,15 @@ extension ExampleContainer where AntiPattern == EmptyView {
     init(
         title: String,
         description: ExampleDescription,
+        contentPadding: CGFloat = 16,
+        variantPicker: VariantPickerPlacement = .inline,
         @ViewBuilder solution: () -> Solution
     ) {
         self.title = title
         self.description = description
         self.hasAntiPattern = false
+        self.contentPadding = contentPadding
+        self.pickerPlacement = variantPicker
         self.solution = solution()
         self.antiPattern = EmptyView()
     }
