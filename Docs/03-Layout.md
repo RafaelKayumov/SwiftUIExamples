@@ -9,7 +9,7 @@ reports, parent places. Leaf views, layout-affecting modifiers, container views,
 
 | # | Task | What it drills | Status |
 |---|------|----------------|--------|
-| 3.1 | Quote card | Modifier order: padding → background → clip → overlay | ⬜ |
+| 3.1 | Quote card | Modifier order: padding → background → clip → overlay | ✅ |
 | 3.2 | Square star rating | Custom `Shape.sizeThatFits` | ⬜ |
 | 3.3 | Step label | `Text` wrap / truncate / shrink | ⬜ |
 | 3.4 | Right-aligned chevron | `Spacer` truncation trap vs flexible frame | ⬜ |

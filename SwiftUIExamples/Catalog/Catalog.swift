@@ -64,6 +64,7 @@ struct ExampleDetailView: View {
         case "2.3": Task2_3Demo()
         case "2.4": Task2_4Demo()
         case "2.5": Task2_5Demo()
+        case "3.1": Task3_1Demo()
         default: PlaceholderExampleView(id: example.id)
         }
     }
