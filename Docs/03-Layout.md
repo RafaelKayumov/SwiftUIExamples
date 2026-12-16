@@ -13,7 +13,7 @@ reports, parent places. Leaf views, layout-affecting modifiers, container views,
 | 3.2 | Square star rating | Custom `Shape.sizeThatFits` | ✅ |
 | 3.3 | Step label | `Text` wrap / truncate / shrink | ✅ |
 | 3.4 | Right-aligned chevron | `Spacer` truncation trap vs flexible frame | ✅ |
-| 3.5 | Accent bar card | `HStack` width distribution, `layoutPriority` | ⬜ |
+| 3.5 | Accent bar card | `HStack` width distribution, `layoutPriority` | ✅ |
 | 3.6 | Unread badge | `overlay`/`background` vs `ZStack`, `fixedSize` | ⬜ |
 | 3.7 | Dashboard header | `ViewThatFits` and `ScrollView` proposals | ⬜ |
 | 3.8 | Media gallery grid | `LazyVGrid` two-pass column bug | ⬜ |
@@ -25,5 +25,9 @@ reports, parent places. Leaf views, layout-affecting modifiers, container views,
 - `Spacer` has a minimum length and steals width from siblings; `.frame(maxWidth: .infinity,
   alignment:)` is the predictable replacement.
 - `overlay`/`background` do not influence layout; `ZStack`'s size is the union of its subviews.
+- An `HStack` serves inflexible children first, then offers each flexible one `remaining / remainingCount`:
+  a `Color`/`Shape` (unbounded) takes a full share, a `Text` (bounded) wraps. Pin siblings with
+  `.frame(width:)` / `.fixedSize()`; `.layoutPriority` promotes a view into a higher group — needed only
+  for a sibling that cannot be pinned, and it must be the last layout modifier.
 - `LazyVGrid` runs the column algorithm twice (layout + render pass) — a fixed `.frame(width:)`
   around it can make it look off-center.
