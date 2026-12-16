@@ -19,14 +19,14 @@ struct BrokenStarRating: View {
                         UnmeasuredStarShape()
                             .fill(Color.yellow)
                             .frame(width: 112, height: 44)
-                            .debugBounds()
+                            .frameGuide(cornerRadius: 8)
                     }
 
                     fixture(".fixedSize() → 10 × 10") {
                         UnmeasuredStarShape()
                             .fill(Color.yellow)
                             .fixedSize()
-                            .debugBounds(cornerRadius: 3)
+                            .frameGuide(cornerRadius: 3)
                             .frame(width: 44, height: 44)
                             .background(
                                 Color.secondary.opacity(0.08),
@@ -41,7 +41,7 @@ struct BrokenStarRating: View {
                     SquishedStarShape()
                         .fill(Color.yellow)
                         .frame(width: 68, height: 68)
-                        .debugBounds(cornerRadius: 12)
+                        .frameGuide(cornerRadius: 12)
 
                     VStack(alignment: .leading, spacing: 3) {
                         Text("Layout frame: 68 × 68")
@@ -112,21 +112,6 @@ struct BrokenStarRating: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             content()
-        }
-    }
-}
-
-private extension View {
-    func debugBounds(cornerRadius: CGFloat = 8) -> some View {
-        overlay {
-            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                .strokeBorder(
-                    Color.secondary.opacity(0.5),
-                    style: StrokeStyle(
-                        lineWidth: 1,
-                        dash: [3, 3]
-                    )
-                )
         }
     }
 }

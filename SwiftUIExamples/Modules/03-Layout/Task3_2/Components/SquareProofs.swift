@@ -29,7 +29,7 @@ struct SquareProofs: View {
                 ) {
                     RatingStar(fill: 1)
                         .frame(width: 68, height: 24, alignment: .leading)
-                        .debugBounds()
+                        .frameGuide(cornerRadius: 8)
                 }
 
                 proofCard(
@@ -47,7 +47,7 @@ struct SquareProofs: View {
                 ) {
                     RatingStar(fill: 1)
                         .fixedSize()
-                        .debugBounds()
+                        .frameGuide(cornerRadius: 8)
                 }
             }
         }
@@ -64,12 +64,9 @@ struct SquareProofs: View {
             )
             .frame(width: 52, height: 88)
             .overlay(alignment: .topLeading) {
-                RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .strokeBorder(
-                        .white.opacity(0.4),
-                        style: StrokeStyle(lineWidth: 1, dash: [3, 3])
-                    )
+                Color.clear
                     .frame(width: 36, height: 72)
+                    .frameGuide(.white.opacity(0.4), cornerRadius: 8, dash: [3, 3])
                     .padding(8)
             }
             .overlay(alignment: .topLeading) {
@@ -106,7 +103,7 @@ struct SquareProofs: View {
                 ) {
                     RatingStar(fill: 1)
                         .frame(width: 112, height: 44, alignment: .leading)
-                        .debugBounds()
+                        .frameGuide(cornerRadius: 8)
                 }
 
                 proofCard(
@@ -116,7 +113,7 @@ struct SquareProofs: View {
                 ) {
                     RatingStar(fill: 1, lineWidth: 0.5)
                         .frame(width: 10, height: 40, alignment: .topLeading)
-                        .debugBounds(cornerRadius: 4)
+                        .frameGuide(cornerRadius: 4)
                 }
             }
         }
@@ -171,21 +168,6 @@ struct SquareProofs: View {
             RoundedRectangle(cornerRadius: 16, style: .continuous)
                 .strokeBorder(Color.primary.opacity(0.06), lineWidth: 1)
         )
-    }
-}
-
-private extension View {
-    func debugBounds(cornerRadius: CGFloat = 8) -> some View {
-        overlay {
-            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                .strokeBorder(
-                    Color.secondary.opacity(0.5),
-                    style: StrokeStyle(
-                        lineWidth: 1,
-                        dash: [3, 3]
-                    )
-                )
-        }
     }
 }
 

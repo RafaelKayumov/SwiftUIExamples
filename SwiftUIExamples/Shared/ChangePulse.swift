@@ -34,13 +34,11 @@ private struct PulseOverlay: View {
     @State private var opacity = 0.0
 
     var body: some View {
-        RoundedRectangle(cornerRadius: 12, style: .continuous)
-            .strokeBorder(
+        Color.clear
+            .frameGuide(
                 Color.accentColor.opacity(0.8),
-                style: StrokeStyle(
-                    lineWidth: 1,
-                    dash: [5, 4]
-                )
+                cornerRadius: 12,
+                dash: [5, 4]
             )
             .overlay(alignment: .topTrailing) {
                 Text("Redrawn: \(label)")

@@ -38,13 +38,7 @@ struct WidthOffer<Content: View>: View {
                     RoundedRectangle(cornerRadius: 10, style: .continuous)
                         .fill(Color.primary.opacity(0.04))
                 }
-                .overlay {
-                    RoundedRectangle(cornerRadius: 10, style: .continuous)
-                        .strokeBorder(
-                            Color.primary.opacity(0.16),
-                            style: StrokeStyle(lineWidth: 1, dash: [4, 3])
-                        )
-                }
+                .frameGuide(Color.primary.opacity(0.16), cornerRadius: 10, dash: [4, 3])
         }
     }
 }
