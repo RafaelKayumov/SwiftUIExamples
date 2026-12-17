@@ -15,7 +15,7 @@ reports, parent places. Leaf views, layout-affecting modifiers, container views,
 | 3.4 | Right-aligned chevron | `Spacer` truncation trap vs flexible frame | ✅ |
 | 3.5 | Accent bar card | `HStack` width distribution, `layoutPriority` | ✅ |
 | 3.6 | Unread badge | `overlay`/`background` vs `ZStack`, `fixedSize` | ✅ |
-| 3.7 | Dashboard header | `ViewThatFits` and `ScrollView` proposals | ⬜ |
+| 3.7 | Dashboard header | `ViewThatFits` and `ScrollView` proposals | ✅ |
 | 3.8 | Media gallery grid | `LazyVGrid` two-pass column bug | ⬜ |
 | 3.9 | Status dots & baseline icons | Custom `AlignmentID`, `firstTextBaseline` | ⬜ |
 
@@ -33,3 +33,9 @@ reports, parent places. Leaf views, layout-affecting modifiers, container views,
   for a sibling that cannot be pinned, and it must be the last layout modifier.
 - `LazyVGrid` runs the column algorithm twice (layout + render pass) — a fixed `.frame(width:)`
   around it can make it look off-center.
+- `ViewThatFits` picks the first candidate whose ideal width fits the proposal (content-dependent
+  crossings); `GeometryReader` accepts the proposed size and ignores its content's height — wrapped
+  around a header it stretches the header card in a bounded parent and collapses to a 10 pt ideal
+  height under a `nil` height proposal (vertical `ScrollView`). Measure in `.background` or use
+  `onGeometryChange`; the scroll axis proposes `nil` height, keeping content-sized headers
+  content-driven.

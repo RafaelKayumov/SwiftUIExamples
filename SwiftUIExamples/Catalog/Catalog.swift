@@ -70,6 +70,7 @@ struct ExampleDetailView: View {
         case "3.4": Task3_4Demo()
         case "3.5": Task3_5Demo()
         case "3.6": Task3_6Demo()
+        case "3.7": Task3_7Demo()
         default: PlaceholderExampleView(id: example.id)
         }
     }
