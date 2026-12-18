@@ -16,7 +16,7 @@ reports, parent places. Leaf views, layout-affecting modifiers, container views,
 | 3.5 | Accent bar card | `HStack` width distribution, `layoutPriority` | ✅ |
 | 3.6 | Unread badge | `overlay`/`background` vs `ZStack`, `fixedSize` | ✅ |
 | 3.7 | Dashboard header | `ViewThatFits` and `ScrollView` proposals | ✅ |
-| 3.8 | Media gallery grid | `LazyVGrid` two-pass column bug | ⬜ |
+| 3.8 | Media gallery grid | `LazyVGrid` two-pass column bug | ✅ |
 | 3.9 | Status dots & baseline icons | Custom `AlignmentID`, `firstTextBaseline` | ⬜ |
 
 ## Key ideas
@@ -31,8 +31,13 @@ reports, parent places. Leaf views, layout-affecting modifiers, container views,
   a `Color`/`Shape` (unbounded) takes a full share, a `Text` (bounded) wraps. Pin siblings with
   `.frame(width:)` / `.fixedSize()`; `.layoutPriority` promotes a view into a higher group — needed only
   for a sibling that cannot be pinned, and it must be the last layout modifier.
-- `LazyVGrid` runs the column algorithm twice (layout + render pass) — a fixed `.frame(width:)`
-  around it can make it look off-center.
+- `LazyVGrid` runs the column algorithm twice: the layout pass splits the proposal among columns
+  (equal splits for `flexible`, clamped to min/max) and reports the sum; the render pass recomputes
+  from that reported width. With unequal minimums in a narrow fixed `.frame(width:)` the reported
+  width exceeds the proposal and the second pass draws a different total — off-centre (60 / 120 in
+  200: 225 → 237.5, +6.25 pt). Equal columns always agree; over-constrained pairs only overhang
+  symmetrically (2 × 140 + 10 in 280). Give the grid enough proposal (fit threshold 250 for 60 / 120)
+  or use `.adaptive(minimum:)`; column gaps live on `GridItem(spacing:)`, not `LazyVGrid(spacing:)`.
 - `ViewThatFits` picks the first candidate whose ideal width fits the proposal (content-dependent
   crossings); `GeometryReader` accepts the proposed size and ignores its content's height — wrapped
   around a header it stretches the header card in a bounded parent and collapses to a 10 pt ideal
