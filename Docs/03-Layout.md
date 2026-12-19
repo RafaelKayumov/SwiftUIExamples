@@ -17,7 +17,7 @@ reports, parent places. Leaf views, layout-affecting modifiers, container views,
 | 3.6 | Unread badge | `overlay`/`background` vs `ZStack`, `fixedSize` | ✅ |
 | 3.7 | Dashboard header | `ViewThatFits` and `ScrollView` proposals | ✅ |
 | 3.8 | Media gallery grid | `LazyVGrid` two-pass column bug | ✅ |
-| 3.9 | Status dots & baseline icons | Custom `AlignmentID`, `firstTextBaseline` | ⬜ |
+| 3.9 | Delivery timeline | Custom `AlignmentID`, content-driven axis, `firstTextBaseline` | ✅ |
 
 ## Key ideas
 
@@ -44,3 +44,11 @@ reports, parent places. Leaf views, layout-affecting modifiers, container views,
   height under a `nil` height proposal (vertical `ScrollView`). Measure in `.background` or use
   `onGeometryChange`; the scroll axis proposes `nil` height, keeping content-sized headers
   content-driven.
+- Custom `AlignmentID` + `HorizontalAlignment(MyID.self)` registers a guide whose query passes
+  through nested rows and day sections; `defaultValue(in:)` (centre) puts views without an explicit
+  guide (day chips) on the same spine. Content-sized rows with a node-cell `.alignmentGuide` make the
+  timestamp column content-driven; a fixed-width column or `Grid` works for static layouts but
+  truncates long localized timestamps and large Dynamic Type. On a `.firstTextBaseline` row,
+  overriding the symbol's `firstTextBaseline` with `VerticalAlignment.center` puts its centre on the
+  first line's baseline; the default anchor sits lower in the frame, so removing the override raises
+  the icon.

@@ -37,7 +37,7 @@
       { "id": "3.6", "title": "Unread badge", "subtitle": "overlay vs ZStack, fixedSize badge" },
       { "id": "3.7", "title": "Dashboard header", "subtitle": "ViewThatFits and ScrollView proposals" },
       { "id": "3.8", "title": "Media gallery grid", "subtitle": "LazyVGrid two-pass column bug" },
-      { "id": "3.9", "title": "Status dots & baseline icons", "subtitle": "Custom AlignmentID, firstTextBaseline" }
+      { "id": "3.9", "title": "Delivery timeline", "subtitle": "Custom AlignmentID, content-driven axis & baseline icons" }
     ]
   },
   {
