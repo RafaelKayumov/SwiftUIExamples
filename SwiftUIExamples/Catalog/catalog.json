@@ -46,7 +46,7 @@
     "systemImage": "square.stack.3d.up",
     "summary": "Environment values, styles, and injection.",
     "examples": [
-      { "id": "4.1", "title": "Density-aware form", "subtitle": "Custom EnvironmentKey, read in body only" },
+      { "id": "4.1", "title": "Density-aware form", "subtitle": "Legacy EnvironmentKey vs @Entry; read in body" },
       { "id": "4.2", "title": "Chip style library", "subtitle": "Component style protocol + environment transport" },
       { "id": "4.3", "title": "Toast service", "subtitle": "@Environment(Type.self) vs @EnvironmentObject" },
       { "id": "4.4", "title": "Narrow environment reads", "subtitle": "Derived key paths and re-render granularity" }

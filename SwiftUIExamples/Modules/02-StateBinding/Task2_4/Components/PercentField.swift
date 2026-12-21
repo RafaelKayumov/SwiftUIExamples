@@ -67,20 +67,7 @@ struct PercentField: View {
         .onChange(of: model.brightnessPercent) { _, _ in
             textBuffer = "\(model.clampedPercent)"
         }
-        .toolbar {
-            ToolbarItemGroup(placement: .keyboard) {
-                Spacer()
-
-                Button {
-                    isEditing = false
-                } label: {
-                    Label(
-                        "Hide keyboard",
-                        systemImage: "keyboard.chevron.compact.down"
-                    )
-                }
-            }
-        }
+        .hideKeyboardToolbar($isEditing)
     }
 
     /// Parse → clamp → resync. The resync is what reverts "abc".

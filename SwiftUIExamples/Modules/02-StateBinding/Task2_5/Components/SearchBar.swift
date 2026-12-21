@@ -50,20 +50,7 @@ struct SearchBar: View {
         .padding(.vertical, 11)
         .background(Color(.secondarySystemBackground), in: Capsule())
         .changePulse("Search bar")
-        .toolbar {
-            ToolbarItemGroup(placement: .keyboard) {
-                Spacer()
-
-                Button {
-                    isEditing = false
-                } label: {
-                    Label(
-                        "Hide keyboard",
-                        systemImage: "keyboard.chevron.compact.down"
-                    )
-                }
-            }
-        }
+        .hideKeyboardToolbar($isEditing)
     }
 
     /// Cancels any pending debounce and commits immediately. The guard keeps a

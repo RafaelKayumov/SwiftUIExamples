@@ -127,20 +127,7 @@ struct BrokenBrightnessControl: View {
             )
         )
         .tint(.white)
-        .toolbar {
-            ToolbarItemGroup(placement: .keyboard) {
-                Spacer()
-
-                Button {
-                    isEditing = false
-                } label: {
-                    Label(
-                        "Hide keyboard",
-                        systemImage: "keyboard.chevron.compact.down"
-                    )
-                }
-            }
-        }
+        .hideKeyboardToolbar($isEditing)
     }
 
     /// Wrong #1: `Int($0)` drops the `× 100`. Every position below `1.0`
