@@ -11,7 +11,7 @@ vs legacy `@EnvironmentObject`.
 | # | Task | What it drills | Status |
 |---|------|----------------|--------|
 | 4.1 | Density-aware form | Legacy `EnvironmentKey` vs `@Entry`; read in `body`, never in `init` | ✅ |
-| 4.2 | Chip style library | Style protocol + environment transport | ⬜ |
+| 4.2 | Chip style library | Style protocol + environment transport | ✅ |
 | 4.3 | Toast service | `@Environment(Type.self)` vs `@EnvironmentObject` | ⬜ |
 | 4.4 | Narrow environment reads | Derived key paths, re-render granularity | ⬜ |
 
