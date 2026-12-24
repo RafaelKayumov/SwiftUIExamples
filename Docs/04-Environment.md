@@ -13,13 +13,16 @@ vs legacy `@EnvironmentObject`.
 | 4.1 | Density-aware form | Legacy `EnvironmentKey` vs `@Entry`; read in `body`, never in `init` | ✅ |
 | 4.2 | Chip style library | Style protocol + environment transport | ✅ |
 | 4.3 | Toast service | `@Environment(Type.self)` vs `@EnvironmentObject` | ✅ |
-| 4.4 | Narrow environment reads | Derived key paths, re-render granularity | ⬜ |
+| 4.4 | Narrow environment reads | Derived key paths, re-render granularity | ✅ |
 
 ## Key ideas
 
 - Environment values flow **down the tree only**; a `.sheet`/`.fullScreenCover` starts a fresh
   environment unless you re-inject.
-- `@Environment(\.designTokens.accentColor)` (narrow key path) updates only that consumer; reading
-  `\.designTokens` then a property inside `body` marks the whole struct as a dependency.
+- With `@Observable`, a view re-renders only for the properties it reads in `body`:
+  `@Environment(\.designTokens.accentColor)` and a one-property read through `@Environment(\.designTokens)`
+  both track just that property when the model is mutated in place — so shared containers should read no
+  token at all. A coarse dependency appears when the environment value itself is replaced (value-type
+  tokens, or a fresh instance per edit).
 - iOS 17 environment objects use the type itself as the key; the optional form is safe-but-silent,
   the non-optional form crashes loudly if missing.
