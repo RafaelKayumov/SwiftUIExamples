@@ -1,6 +1,7 @@
 import Foundation
 
-/// A single chat message. `isIncoming` drives the bubble's side and tint.
+/// A single chat message, shared by the chat demos. `isIncoming` drives
+/// `MessageBubble`'s side and tint.
 struct ChatMessage: Identifiable {
     let id = UUID()
     let text: String

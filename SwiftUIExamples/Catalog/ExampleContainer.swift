@@ -1,3 +1,4 @@
+import Observation
 import SwiftUI
 
 /// Reusable wrapper that presents a single example across three clearly
@@ -8,8 +9,18 @@ import SwiftUI
 ///    (`matchedTransitionSource` + `.navigationTransition(.zoom)`).
 /// 2. A **variant** switcher (Solution / Anti-pattern) when an anti-pattern
 ///    branch is provided.
-/// 3. The **demo** content itself.
-struct ExampleContainer<Solution: View, AntiPattern: View>: View {
+/// 3. The **demo** content itself, plus any host modification the example
+///    declares through `containerHostModifier(_:)` (e.g. a floating
+///    scroll-to-bottom overlay pinned above the page scroll).
+///
+/// Scroll-aware initializers hand a `ScrollState` (page `geometry` and
+/// `scrollTo(edge:)`) to the content closures; the classic closure
+/// initializers stay unchanged. Example content modifies the container's host
+/// view through `containerHostModifier(_:)`.
+struct ExampleContainer<
+    Solution: View,
+    AntiPattern: View
+>: View {
 
     enum Branch: Hashable {
         case solution
@@ -27,56 +38,59 @@ struct ExampleContainer<Solution: View, AntiPattern: View>: View {
     private let title: String
     private let description: ExampleDescription
     private let hasAntiPattern: Bool
-    private let solution: Solution
-    private let antiPattern: AntiPattern
+    private let solution: (any ScrollState) -> Solution
+    private let antiPattern: (any ScrollState) -> AntiPattern
     private let contentPadding: CGFloat
     private let pickerPlacement: VariantPickerPlacement
+    private let observesScroll: Bool
 
     @State private var branch: Branch = .solution
     @State private var isDescriptionExpanded = false
+    @State private var scroll = ContainerScrollState()
+    @State private var hostModifier: ContainerHostModifier?
     @Namespace private var descriptionNamespace
     @Namespace private var pickerNamespace
 
-    init(
+    /// Designated initializer used by the public overloads.
+    private init(
         title: String,
         description: ExampleDescription,
-        contentPadding: CGFloat = 16,
-        variantPicker: VariantPickerPlacement = .inline,
-        @ViewBuilder solution: () -> Solution,
-        @ViewBuilder antiPattern: () -> AntiPattern
+        contentPadding: CGFloat,
+        pickerPlacement: VariantPickerPlacement,
+        hasAntiPattern: Bool,
+        observesScroll: Bool,
+        solution: @escaping (any ScrollState) -> Solution,
+        antiPattern: @escaping (any ScrollState) -> AntiPattern
     ) {
         self.title = title
         self.description = description
-        self.hasAntiPattern = true
+        self.hasAntiPattern = hasAntiPattern
         self.contentPadding = contentPadding
-        self.pickerPlacement = variantPicker
-        self.solution = solution()
-        self.antiPattern = antiPattern()
+        self.pickerPlacement = pickerPlacement
+        self.observesScroll = observesScroll
+        self.solution = solution
+        self.antiPattern = antiPattern
     }
 
     var body: some View {
         ZStack {
             Color(.systemGroupedBackground).ignoresSafeArea()
 
-            ScrollView {
-                VStack(
-                    alignment: .leading,
-                    spacing: 20
-                ) {
-                    collapsedCard
-                        .matchedTransitionSource(
-                            id: "description",
-                            in: descriptionNamespace
-                        )
-
-                    demoCard
-                }
-                .padding(20)
-            }
-            // The keyboard must leave when the page scrolls; this modifier
-            // configures the scrollable container, so it lives here and covers
-            // every example with a text input.
-            .scrollDismissesKeyboard(.immediately)
+            pageScroll
+                .modifier(
+                    PageScrollObservation(
+                        scroll: scroll,
+                        isEnabled: observesScroll
+                    )
+                )
+                .onPreferenceChange(
+                    ContainerHostModifierKey.self
+                ) { hostModifier = $0 }
+                .modifier(
+                    ContainerHostModification(
+                        modifier: hostModifier
+                    )
+                )
         }
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
@@ -89,6 +103,28 @@ struct ExampleContainer<Solution: View, AntiPattern: View>: View {
                     )
                 )
         }
+    }
+
+    private var pageScroll: some View {
+        ScrollView {
+            VStack(
+                alignment: .leading,
+                spacing: 20
+            ) {
+                collapsedCard
+                    .matchedTransitionSource(
+                        id: "description",
+                        in: descriptionNamespace
+                    )
+
+                demoCard
+            }
+            .padding(20)
+        }
+        // The keyboard must leave when the page scrolls; this modifier
+        // configures the scrollable container, so it lives here and covers
+        // every example with a text input.
+        .scrollDismissesKeyboard(.immediately)
     }
 
     // MARK: - Description card (collapsed)
@@ -242,9 +278,9 @@ struct ExampleContainer<Solution: View, AntiPattern: View>: View {
     private var content: some View {
         switch branch {
         case .solution:
-            solution
+            solution(scroll)
         case .antiPattern:
-            antiPattern
+            antiPattern(scroll)
         }
     }
 
@@ -328,22 +364,155 @@ struct ExpandedDescriptionView: View {
     }
 }
 
-// MARK: - Solution-only convenience (no anti-pattern branch)
+// MARK: - Public initializers
 
+/// Content-only API for examples that do not observe the page scroll.
+extension ExampleContainer {
+    init(
+        title: String,
+        description: ExampleDescription,
+        contentPadding: CGFloat = 16,
+        variantPicker: VariantPickerPlacement = .inline,
+        @ViewBuilder solution: @escaping () -> Solution,
+        @ViewBuilder antiPattern: @escaping () -> AntiPattern
+    ) {
+        self.init(
+            title: title,
+            description: description,
+            contentPadding: contentPadding,
+            pickerPlacement: variantPicker,
+            hasAntiPattern: true,
+            observesScroll: false,
+            solution: { _ in solution() },
+            antiPattern: { _ in antiPattern() }
+        )
+    }
+}
+
+/// Solution-only content API for examples that do not observe the page scroll.
 extension ExampleContainer where AntiPattern == EmptyView {
     init(
         title: String,
         description: ExampleDescription,
         contentPadding: CGFloat = 16,
         variantPicker: VariantPickerPlacement = .inline,
-        @ViewBuilder solution: () -> Solution
+        @ViewBuilder solution: @escaping () -> Solution
     ) {
-        self.title = title
-        self.description = description
-        self.hasAntiPattern = false
-        self.contentPadding = contentPadding
-        self.pickerPlacement = variantPicker
-        self.solution = solution()
-        self.antiPattern = EmptyView()
+        self.init(
+            title: title,
+            description: description,
+            contentPadding: contentPadding,
+            pickerPlacement: variantPicker,
+            hasAntiPattern: false,
+            observesScroll: false,
+            solution: { _ in solution() },
+            antiPattern: { _ in EmptyView() }
+        )
+    }
+}
+
+// MARK: - Page-scroll-aware API
+
+/// Page-scroll-aware API: both branches receive the container's live scroll
+/// state (`geometry` to derive scroll state, `scrollTo(edge:)` to scroll).
+extension ExampleContainer {
+    init(
+        title: String,
+        description: ExampleDescription,
+        contentPadding: CGFloat = 16,
+        variantPicker: VariantPickerPlacement = .inline,
+        @ViewBuilder solution: @escaping (any ScrollState) -> Solution,
+        @ViewBuilder antiPattern: @escaping (any ScrollState) -> AntiPattern
+    ) {
+        self.init(
+            title: title,
+            description: description,
+            contentPadding: contentPadding,
+            pickerPlacement: variantPicker,
+            hasAntiPattern: true,
+            observesScroll: true,
+            solution: solution,
+            antiPattern: antiPattern
+        )
+    }
+}
+
+/// Solution-only page-scroll-aware API.
+extension ExampleContainer where AntiPattern == EmptyView {
+    init(
+        title: String,
+        description: ExampleDescription,
+        contentPadding: CGFloat = 16,
+        variantPicker: VariantPickerPlacement = .inline,
+        @ViewBuilder solution: @escaping (any ScrollState) -> Solution
+    ) {
+        self.init(
+            title: title,
+            description: description,
+            contentPadding: contentPadding,
+            pickerPlacement: variantPicker,
+            hasAntiPattern: false,
+            observesScroll: true,
+            solution: solution,
+            antiPattern: { _ in EmptyView() }
+        )
+    }
+}
+
+// MARK: - Host modification
+
+/// Applies the preference-provided modification to the container's host view.
+private struct ContainerHostModification: ViewModifier {
+    let modifier: ContainerHostModifier?
+
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        if let modifier {
+            modifier.apply(AnyView(content))
+        } else {
+            content
+        }
+    }
+}
+
+// MARK: - Page scroll observation
+
+// MARK: - Page scroll observation
+
+/// Concrete observable storage backing `ScrollState`.
+@Observable
+private final class ContainerScrollState: ScrollState {
+    var position = ScrollPosition(edge: .top)
+    private(set) var geometry: ScrollGeometry?
+
+    func scrollTo(edge: Edge) {
+        position.scrollTo(edge: edge)
+    }
+
+    func updateGeometry(_ geometry: ScrollGeometry) {
+        self.geometry = geometry
+    }
+}
+
+/// Applies the container's `ScrollPosition` binding and geometry updates only
+/// for scroll-aware initializers.
+private struct PageScrollObservation: ViewModifier {
+    let scroll: ContainerScrollState
+    let isEnabled: Bool
+
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        if isEnabled {
+            @Bindable var scroll = scroll
+            content
+                .scrollPosition($scroll.position)
+                .onScrollGeometryChange(for: ScrollGeometry.self) { geometry in
+                    geometry
+                } action: { _, geometry in
+                    scroll.updateGeometry(geometry)
+                }
+        } else {
+            content
+        }
     }
 }

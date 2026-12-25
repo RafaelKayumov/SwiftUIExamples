@@ -10,7 +10,7 @@ completion handlers, and the phase/keyframe subsystems.
 
 | # | Task | What it drills | Status |
 |---|------|----------------|--------|
-| 5.1 | New-message badge | Animate on business event, not every state change | ⬜ |
+| 5.1 | New-message badge | Animate on business event, not every state change | ✅ |
 | 5.2 | Shake (Animatable) | Custom `animatableData`, iOS 15+ | ⬜ |
 | 5.3 | Chained animations | `TransactionKey`, completion handlers | ⬜ |
 | 5.4 | Asymmetric toast | Transitions: insertion vs removal, `zIndex`, `.id` | ⬜ |

@@ -5,7 +5,8 @@ import SwiftUI
 // A reusable runtime visualizer that complements `_printChanges()` (console).
 // Apply `.changePulse("Name")` to a view's content inside `body`: a dashed
 // "Redrawn: Name" outline breathes twice each time that view's body
-// re-evaluates, then fades out.
+// re-evaluates, then fades out. Pass `color:` to recolor the outline and
+// label (defaults to accent).
 //
 // Re-render detection needs no explicit `watching:` value: the overlay is
 // tagged with a fresh random `.id(UUID())` on every body evaluation. The id
@@ -14,9 +15,12 @@ import SwiftUI
 
 extension View {
     /// Breathes a "Redrawn: <label>" outline each time the view re-renders.
-    func changePulse(_ label: String) -> some View {
+    func changePulse(
+        _ label: String,
+        color: Color = .accentColor
+    ) -> some View {
         self.overlay {
-            PulseOverlay(label: label)
+            PulseOverlay(label: label, color: color)
                 .id(UUID())
         }
     }
@@ -26,6 +30,7 @@ extension View {
 /// `.id`), so `onAppear` runs the pulse each time.
 private struct PulseOverlay: View {
     let label: String
+    let color: Color
 
     /// Softest point of the breathing: the outline dims but never blanks out
     /// mid-pulse. After the last breath it fades to zero and stays hidden.
@@ -36,14 +41,14 @@ private struct PulseOverlay: View {
     var body: some View {
         Color.clear
             .frameGuide(
-                Color.accentColor.opacity(0.8),
+                color.opacity(0.8),
                 cornerRadius: 12,
                 dash: [5, 4]
             )
             .overlay(alignment: .topTrailing) {
                 Text("Redrawn: \(label)")
                     .font(.caption2.monospaced().weight(.medium))
-                    .foregroundStyle(Color.accentColor)
+                    .foregroundStyle(color)
                     .padding(4)
             }
             .opacity(opacity)
