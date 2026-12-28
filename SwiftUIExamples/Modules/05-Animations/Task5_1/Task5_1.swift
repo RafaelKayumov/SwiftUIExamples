@@ -29,8 +29,9 @@ import SwiftUI
 // 2. Scroll down — the button animates out once; scroll up — in once more.
 // 3. Switch Animation / Transition — compare the bouncy pop with the
 //    trailing-edge slide; the card explains each variant.
-// 4. Tap "Mark all as read" — the button animates out; add a message to bring
-//    it back. At the bottom, the last bubble clears the FAB.
+// 4. Tap "Mark all as read" — the arrow button animates out; Mark all as read
+//    stays for ~0.5 s, then slides away; add a message to bring both back. At
+//    the bottom, the last bubble clears the FAB.
 // 5. Pulses / `_printChanges()`: ChatThread stays quiet after mount; Messages
 //    re-renders only on added messages; ScrollToBottomButton only when
 //    visibility/appearance changes (no per-tick geometry redraws).
@@ -48,7 +49,8 @@ struct Task5_1Demo: View {
                 what: "A **chat thread** with 30 seeded messages, a floating "
                     + "**+** button that appends a random incoming/outgoing "
                     + "message and raises `hasNewMessages`, and a **Mark all "
-                    + "as read** capsule that clears it. A floating **\"↓ "
+                    + "as read** capsule that clears it (slides away ~0.5 s "
+                    + "later and back in when unread appear). A floating **\"↓ "
                     + "New\"** scroll-to-bottom button appears only while the "
                     + "page is scrolled up **and** new messages exist; "
                     + "tapping it scrolls the container to the bottom. An "
@@ -85,8 +87,10 @@ struct Task5_1Demo: View {
                     + "`.snappy`; both are driven by "
                     + "`.animation(curve, value: isVisible)` outside the "
                     + "conditional. `+` appends random incoming/outgoing "
-                    + "messages; Mark all as read clears the flag; visibility "
-                    + "flips only when the business state changes.",
+                    + "messages; Mark all as read clears the flag and slides "
+                    + "away after a ~0.5 s delay (a new message cancels the "
+                    + "pending hide); visibility flips only when the business "
+                    + "state changes.",
                 useCase: "Floating scroll-to-bottom controls in chat threads, "
                     + "feeds and logs — transient controls whose appearance "
                     + "is a business event that should animate exactly once, "

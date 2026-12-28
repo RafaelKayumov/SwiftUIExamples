@@ -40,10 +40,8 @@ extension Task5_1 {
                         .animation(.default)
                     }
                     .overlay(alignment: .bottomLeading) {
-                        MarkAllAsReadButton {
-                            state.markAllAsRead()
-                        }
-                        .padding(16)
+                        MarkAllAsReadButton(state: state)
+                            .padding(16)
                     }
             }
         }
